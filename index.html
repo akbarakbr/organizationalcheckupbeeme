@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organizational Checkup – Beeme's Way</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:        #0F2D4A;
+    --navy-mid:    #1A3F63;
+    --navy-light:  #254E7A;
+    --orange:      #E8600A;
+    --orange-lt:   #F07830;
+    --orange-pale: #FFF3EB;
+    --white:       #FFFFFF;
+    --g50:         #F8F9FB;
+    --g100:        #EFF1F5;
+    --g200:        #DDE1E8;
+    --g300:        #B8C2CE;
+    --g500:        #677585;
+    --g700:        #374250;
+    --gold:        #C9981F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--g100);
+    color: var(--navy);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 55%, var(--navy-light) 100%);
+    position: relative; overflow: hidden;
+  }
+  .header::before {
+    content:''; position:absolute; top:-80px; right:-80px;
+    width:300px; height:300px;
+    background:radial-gradient(circle,rgba(232,96,10,.14) 0%,transparent 68%);
+    border-radius:50%;
+  }
+  .header::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg,var(--orange) 0%,var(--gold) 50%,var(--orange) 100%);
+  }
+  .header-inner {
+    max-width:880px; margin:0 auto; padding:30px 40px 26px;
+    display:flex; align-items:center; gap:18px; position:relative; z-index:1;
+  }
+  .logo-mark {
+    width:52px; height:52px; background:var(--orange); border-radius:14px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    box-shadow:0 4px 18px rgba(232,96,10,.5);
+  }
+  .logo-mark svg { width:28px; height:28px; }
+  .header-text h1 {
+    font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700;
+    color:var(--white); letter-spacing:.01em; line-height:1.1;
+  }
+  .header-text p {
+    font-size:.72rem; color:rgba(255,255,255,.5); margin-top:4px;
+    letter-spacing:.1em; text-transform:uppercase; font-weight:500;
+  }
+
+  /* PROGRESS */
+  .progress-wrap { background:var(--white); border-bottom:1px solid var(--g200); padding:12px 40px; }
+  .pw-inner { max-width:880px; margin:0 auto; }
+  .progress-meta { display:flex; justify-content:space-between; margin-bottom:7px; }
+  .progress-label { font-size:.7rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--g500); }
+  .progress-fraction { font-size:.7rem; font-weight:700; color:var(--orange); }
+  .progress-track { background:var(--g200); border-radius:99px; height:5px; overflow:hidden; }
+  .progress-fill {
+    height:100%; background:linear-gradient(90deg,var(--orange),var(--orange-lt));
+    border-radius:99px; transition:width .4s cubic-bezier(.4,0,.2,1); width:0%;
+  }
+
+  /* MAIN */
+  .main { max-width:880px; margin:0 auto; padding:32px 40px 72px; }
+
+  /* INTRO */
+  .intro-card {
+    background:var(--white); border-radius:18px; padding:44px 48px;
+    box-shadow:0 2px 20px rgba(15,45,74,.07); border:1px solid var(--g200);
+  }
+  .intro-eyebrow {
+    font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--orange); margin-bottom:10px;
+  }
+  .intro-card h2 {
+    font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:700;
+    color:var(--navy); line-height:1.2; margin-bottom:14px;
+  }
+  .intro-card p { color:var(--g500); font-size:.875rem; line-height:1.75; margin-bottom:10px; }
+
+  .form-group { margin-top:28px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .field-label {
+    font-size:.72rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--g500); margin-bottom:7px; display:block;
+  }
+  .field-input {
+    width:100%; padding:12px 16px; border:1.5px solid var(--g200); border-radius:10px;
+    font-family:'Plus Jakarta Sans',sans-serif; font-size:.9rem; color:var(--navy);
+    background:var(--g50); outline:none; transition:border-color .2s,box-shadow .2s;
+  }
+  .field-input::placeholder { color:var(--g300); }
+  .field-input:focus { border-color:var(--orange); box-shadow:0 0 0 3px rgba(232,96,10,.1); background:var(--white); }
+
+  .divider { border:none; border-top:1px solid var(--g100); margin:28px 0; }
+  .scale-title {
+    font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--g500); margin-bottom:14px;
+  }
+  .scale-legend { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+  .scale-item { background:var(--g50); border:1px solid var(--g200); border-radius:10px; padding:12px 8px; text-align:center; }
+  .scale-num { font-size:1.3rem; font-weight:700; display:block; margin-bottom:5px; font-family:'Cormorant Garamond',serif; }
+  .scale-desc { font-size:.65rem; color:var(--g500); line-height:1.4; }
+
+  .btn-start {
+    display:inline-flex; align-items:center; gap:10px; background:var(--orange);
+    color:var(--white); border:none; padding:14px 34px; border-radius:10px;
+    font-family:'Plus Jakarta Sans',sans-serif; font-size:.9rem; font-weight:700;
+    cursor:pointer; margin-top:28px; letter-spacing:.02em; transition:all .2s;
+    box-shadow:0 4px 16px rgba(232,96,10,.38);
+  }
+  .btn-start:hover { background:var(--orange-lt); transform:translateY(-1px); box-shadow:0 6px 22px rgba(232,96,10,.48); }
+  .btn-start:disabled { opacity:.45; cursor:not-allowed; transform:none; box-shadow:none; }
+
+  /* QUESTION */
+  .question-card {
+    background:var(--white); border-radius:18px; overflow:hidden;
+    box-shadow:0 2px 22px rgba(15,45,74,.09); border:1px solid var(--g200);
+    display:none; animation:fadeUp .3s ease;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+  .question-card.active { display:block; }
+
+  .q-header {
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);
+    padding:18px 32px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .q-section-tag {
+    font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--orange-lt); background:rgba(232,96,10,.14); padding:4px 13px;
+    border-radius:99px; border:1px solid rgba(232,96,10,.28);
+  }
+  .q-number { font-family:'Cormorant Garamond',serif; font-size:1rem; color:rgba(255,255,255,.38); letter-spacing:.04em; }
+  .q-body { padding:36px 40px 28px; }
+  .q-text {
+    font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600;
+    color:var(--navy); line-height:1.6; margin-bottom:32px;
+  }
+
+  /* RATING */
+  .rating-row { display:flex; flex-direction:column; gap:14px; }
+  .rating-labels {
+    display:flex; justify-content:space-between; font-size:.68rem; font-weight:700;
+    letter-spacing:.09em; text-transform:uppercase; color:var(--g300);
+  }
+  .rating-buttons { display:flex; gap:10px; justify-content:space-between; }
+  .rating-btn {
+    flex:1; height:64px; border:2px solid var(--g200); background:var(--white);
+    border-radius:12px; font-family:'Cormorant Garamond',serif; font-size:1.4rem;
+    font-weight:700; color:var(--g300); cursor:pointer; transition:all .18s;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .rating-btn:hover { border-color:var(--orange-lt); color:var(--orange); background:var(--orange-pale); transform:translateY(-2px); }
+  .rating-btn.selected {
+    border-color:var(--orange); background:var(--orange); color:var(--white);
+    box-shadow:0 4px 16px rgba(232,96,10,.42); transform:translateY(-2px);
+  }
+
+  .scale-desc-box {
+    background:var(--g50); border:1px solid var(--g200); border-radius:10px;
+    padding:12px 16px; font-size:.8rem; color:var(--g500); line-height:1.55;
+    min-height:50px; transition:all .2s;
+  }
+  .scale-desc-box strong { color:var(--navy); font-weight:700; }
+  .scale-desc-box.highlighted { border-color:var(--orange); background:var(--orange-pale); color:var(--g700); }
+  .scale-desc-box.highlighted strong { color:var(--orange); }
+
+  /* NAV FOOTER */
+  .q-footer {
+    background:var(--g50); border-top:1px solid var(--g200); padding:18px 40px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .btn-nav {
+    display:inline-flex; align-items:center; gap:8px; padding:10px 22px;
+    border-radius:9px; font-family:'Plus Jakarta Sans',sans-serif; font-size:.85rem;
+    font-weight:600; cursor:pointer; transition:all .18s; border:none;
+  }
+  .btn-back { background:var(--white); color:var(--g500); border:1px solid var(--g200); }
+  .btn-back:hover { background:var(--g100); color:var(--navy); }
+  .btn-next { background:var(--navy); color:var(--white); box-shadow:0 4px 14px rgba(15,45,74,.22); }
+  .btn-next:hover { background:var(--navy-light); transform:translateY(-1px); }
+  .btn-next:disabled,.btn-finish:disabled { opacity:.38; cursor:not-allowed; transform:none!important; box-shadow:none; }
+  .btn-finish { background:var(--orange); color:var(--white); box-shadow:0 4px 14px rgba(232,96,10,.38); }
+  .btn-finish:hover { background:var(--orange-lt); transform:translateY(-1px); }
+
+  /* RESULTS */
+  #results-view { display:none; }
+  .results-header {
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);
+    border-radius:18px; padding:36px 44px;
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:24px; box-shadow:0 4px 28px rgba(15,45,74,.18);
+    position:relative; overflow:hidden;
+  }
+  .results-header::before {
+    content:''; position:absolute; top:-90px; right:-90px;
+    width:300px; height:300px;
+    background:radial-gradient(circle,rgba(232,96,10,.13) 0%,transparent 65%);
+    border-radius:50%;
+  }
+  .rh-eyebrow { font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.45); margin-bottom:5px; font-weight:600; }
+  .rh-name { font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:700; color:var(--white); line-height:1.25; }
+  .rh-position { font-size:.82rem; color:rgba(255,255,255,.5); margin-top:3px; }
+  .score-circle { text-align:center; position:relative; z-index:1; }
+  .score-big { font-family:'Cormorant Garamond',serif; font-size:4.5rem; font-weight:700; color:var(--white); line-height:1; }
+  .score-max { font-size:.75rem; color:rgba(255,255,255,.45); margin-top:2px; }
+  .score-lbl { font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--orange-lt); margin-top:6px; font-weight:700; }
+
+  .status-badge { display:inline-block; padding:4px 14px; border-radius:99px; font-size:.72rem; font-weight:700; margin-top:10px; }
+  .badge-great { background:rgba(39,174,96,.15); color:#1E9E55; }
+  .badge-good  { background:rgba(212,168,67,.15); color:#B8880A; }
+  .badge-low   { background:rgba(192,57,43,.15);  color:#B83428; }
+
+  .results-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px; }
+
+  .cat-card,.donut-card,.detail-card {
+    background:var(--white); border-radius:14px; padding:28px;
+    box-shadow:0 1px 12px rgba(15,45,74,.06); border:1px solid var(--g200);
+  }
+  .card-title { font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--g300); margin-bottom:22px; }
+
+  .cat-bar-row { display:flex; align-items:center; gap:12px; margin-bottom:13px; }
+  .cat-bar-row:last-child { margin-bottom:0; }
+  .cat-bar-name { width:72px; font-size:.8rem; font-weight:600; color:var(--navy); flex-shrink:0; }
+  .cat-bar-track { flex:1; height:9px; background:var(--g100); border-radius:99px; overflow:hidden; }
+  .cat-bar-fill { height:100%; border-radius:99px; transition:width 1.1s cubic-bezier(.4,0,.2,1); width:0; }
+  .fill-v  { background:#0F2D4A; }
+  .fill-p  { background:#1F6BA8; }
+  .fill-t  { background:#1E8C8C; }
+  .fill-i  { background:#E8600A; }
+  .fill-pr { background:#2E9E5B; }
+  .fill-d  { background:#7C52D9; }
+  .cat-pct { font-size:.78rem; font-weight:700; color:var(--navy); width:36px; text-align:right; flex-shrink:0; }
+
+  .donut-card { display:flex; flex-direction:column; align-items:center; }
+  #donut-svg { width:172px; height:172px; }
+  .donut-legend { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:14px; }
+  .donut-legend span { font-size:.67rem; display:flex; align-items:center; gap:5px; color:var(--g500); }
+  .dl-dot { width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  .detail-card { margin-bottom:20px; }
+  .detail-table { width:100%; border-collapse:collapse; }
+  .detail-table th {
+    font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--g300); text-align:left; padding:8px 12px; border-bottom:2px solid var(--g100);
+  }
+  .detail-table th:last-child { text-align:center; }
+  .detail-table td { padding:12px; font-size:.82rem; color:var(--g700); border-bottom:1px solid var(--g100); line-height:1.5; }
+  .detail-table tr:last-child td { border-bottom:none; }
+  .detail-table td:last-child { text-align:center; }
+
+  .score-chip {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:7px; font-size:.82rem; font-weight:700; color:var(--white);
+  }
+  .chip-1{background:#C0392B;} .chip-2{background:#E06820;} .chip-3{background:#C9981F;}
+  .chip-4{background:#27AE60;} .chip-5{background:var(--navy);}
+
+  .section-row td {
+    background:var(--g50); font-size:.68rem; font-weight:700;
+    letter-spacing:.09em; text-transform:uppercase; color:var(--g500); padding:8px 12px;
+  }
+
+  .results-actions { display:flex; gap:10px; margin-top:4px; }
+  .btn-print {
+    background:var(--orange); color:var(--white); border:none; padding:12px 28px;
+    border-radius:9px; font-family:'Plus Jakarta Sans',sans-serif; font-size:.875rem; font-weight:700;
+    cursor:pointer; box-shadow:0 4px 14px rgba(232,96,10,.35); transition:all .2s;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-print:hover { background:var(--orange-lt); transform:translateY(-1px); }
+  .btn-reset {
+    background:var(--white); color:var(--navy); border:1px solid var(--g200);
+    padding:12px 28px; border-radius:9px;
+    font-family:'Plus Jakarta Sans',sans-serif; font-size:.875rem; font-weight:600;
+    cursor:pointer; transition:all .2s;
+  }
+  .btn-reset:hover { background:var(--g100); }
+
+  @media(max-width:640px){
+    .main{padding:20px;} .intro-card{padding:28px 24px;}
+    .form-group{grid-template-columns:1fr;} .results-grid{grid-template-columns:1fr;}
+    .scale-legend{grid-template-columns:1fr 1fr;} .q-body{padding:28px 24px 22px;}
+    .q-footer{padding:16px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-mark">
+      <svg viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="12" stroke="white" stroke-width="2" stroke-dasharray="3.5 2" opacity=".4"/>
+        <path d="M7.5 15l5 5 8-9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Organizational Checkup</h1>
+      <p>Beeme's Way · Self Assessment</p>
+    </div>
+  </div>
+</header>
+
+<!-- PROGRESS -->
+<div id="progress-wrap" style="display:none;">
+  <div class="progress-wrap">
+    <div class="pw-inner">
+      <div class="progress-meta">
+        <span class="progress-label">Progress Pengisian</span>
+        <span class="progress-fraction" id="progress-frac">0 / 20 dijawab</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- INTRO -->
+  <div id="intro-view">
+    <div class="intro-card">
+      <div class="intro-eyebrow">Beeme · Organizational Assessment</div>
+      <h2>Selamat Datang di<br>Organizational Checkup</h2>
+      <p>Penilaian ini mengukur kondisi organisasi Beeme dari <strong>6 dimensi utama</strong>: Visi, Orang, Eksekusi, Masalah, Proses, dan Data — dengan total <strong>20 pernyataan</strong>. Berikan skor berdasarkan <strong>kondisi nyata saat ini</strong>, bukan harapan atau rencana ke depan.</p>
+      <p style="margin-bottom:0">Pertimbangkan kondisi organisasi secara menyeluruh, bukan hanya departemen Anda sendiri.</p>
+
+      <div class="form-group">
+        <div>
+          <label class="field-label" for="inp-name">Nama Lengkap</label>
+          <input id="inp-name" class="field-input" type="text" placeholder="Masukkan nama lengkap Anda" autocomplete="off"/>
+        </div>
+        <div>
+          <label class="field-label" for="inp-pos">Posisi / Jabatan</label>
+          <input id="inp-pos" class="field-input" type="text" placeholder="Posisi Anda di perusahaan" autocomplete="off"/>
+        </div>
+      </div>
+
+      <hr class="divider"/>
+
+      <div class="scale-title">Panduan Skala Penilaian Umum</div>
+      <div class="scale-legend">
+        <div class="scale-item"><span class="scale-num" style="color:#C0392B">1</span><span class="scale-desc">Tidak Ada / Tidak Sesuai</span></div>
+        <div class="scale-item"><span class="scale-num" style="color:#E06820">2</span><span class="scale-desc">Ada tetapi Lemah</span></div>
+        <div class="scale-item"><span class="scale-num" style="color:#C9981F">3</span><span class="scale-desc">Cukup Berjalan</span></div>
+        <div class="scale-item"><span class="scale-num" style="color:#27AE60">4</span><span class="scale-desc">Baik dan Konsisten</span></div>
+        <div class="scale-item"><span class="scale-num" style="color:var(--navy)">5</span><span class="scale-desc">Sangat Kuat / Menjadi Budaya</span></div>
+      </div>
+
+      <button class="btn-start" id="btn-start" onclick="startAssessment()" disabled>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8h8M9 5l3 3-3 3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Mulai Assessment
+      </button>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="questions-view" style="display:none;"><div id="question-cards"></div></div>
+
+  <!-- RESULTS -->
+  <div id="results-view">
+    <div class="results-header">
+      <div>
+        <div class="rh-eyebrow">Organizational Checkup · Beeme's Way</div>
+        <div class="rh-name" id="res-name">—</div>
+        <div class="rh-position" id="res-pos">—</div>
+        <div id="res-badge"></div>
+      </div>
+      <div class="score-circle">
+        <div class="score-big" id="res-score">—</div>
+        <div class="score-max">dari 100 poin</div>
+        <div class="score-lbl">Total Score</div>
+      </div>
+    </div>
+
+    <div class="results-grid">
+      <div class="cat-card">
+        <div class="card-title">Skor per Dimensi</div>
+        <div class="cat-bar-row"><div class="cat-bar-name">Visi</div><div class="cat-bar-track"><div class="cat-bar-fill fill-v" id="bar-v"></div></div><div class="cat-pct" id="pct-v">—</div></div>
+        <div class="cat-bar-row"><div class="cat-bar-name">Orang</div><div class="cat-bar-track"><div class="cat-bar-fill fill-p" id="bar-p"></div></div><div class="cat-pct" id="pct-p">—</div></div>
+        <div class="cat-bar-row"><div class="cat-bar-name">Eksekusi</div><div class="cat-bar-track"><div class="cat-bar-fill fill-t" id="bar-t"></div></div><div class="cat-pct" id="pct-t">—</div></div>
+        <div class="cat-bar-row"><div class="cat-bar-name">Masalah</div><div class="cat-bar-track"><div class="cat-bar-fill fill-i" id="bar-i"></div></div><div class="cat-pct" id="pct-i">—</div></div>
+        <div class="cat-bar-row"><div class="cat-bar-name">Proses</div><div class="cat-bar-track"><div class="cat-bar-fill fill-pr" id="bar-pr"></div></div><div class="cat-pct" id="pct-pr">—</div></div>
+        <div class="cat-bar-row"><div class="cat-bar-name">Data</div><div class="cat-bar-track"><div class="cat-bar-fill fill-d" id="bar-d"></div></div><div class="cat-pct" id="pct-d">—</div></div>
+      </div>
+      <div class="donut-card">
+        <div class="card-title" style="align-self:flex-start">Distribusi Skor</div>
+        <svg id="donut-svg" viewBox="0 0 172 172">
+          <defs><filter id="ds"><feDropShadow dx="0" dy="1" stdDeviation="2.5" flood-color="rgba(15,45,74,.18)"/></filter></defs>
+          <g id="donut-segments"></g>
+          <circle cx="86" cy="86" r="52" fill="white"/>
+          <text x="86" y="80" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="26" font-weight="700" fill="#0F2D4A" id="donut-score">—</text>
+          <text x="86" y="97" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="7.5" fill="#677585" letter-spacing="1.2" font-weight="600">SKOR TOTAL</text>
+        </svg>
+        <div class="donut-legend">
+          <span><span class="dl-dot" style="background:#0F2D4A"></span>Visi</span>
+          <span><span class="dl-dot" style="background:#1F6BA8"></span>Orang</span>
+          <span><span class="dl-dot" style="background:#1E8C8C"></span>Eksekusi</span>
+          <span><span class="dl-dot" style="background:#E8600A"></span>Masalah</span>
+          <span><span class="dl-dot" style="background:#2E9E5B"></span>Proses</span>
+          <span><span class="dl-dot" style="background:#7C52D9"></span>Data</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <div class="card-title">Detail Skor per Pernyataan</div>
+      <table class="detail-table">
+        <thead><tr><th>#</th><th>Pernyataan</th><th>Skor</th></tr></thead>
+        <tbody id="detail-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="results-actions">
+      <button class="btn-print" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="3" y="2" width="9" height="4" rx="1" stroke="white" stroke-width="1.5"/><path d="M3 6h9v6H3z" stroke="white" stroke-width="1.5"/><path d="M5 9.5h5M5 11.5h3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Cetak Hasil
+      </button>
+      <button class="btn-reset" onclick="resetAssessment()">Mulai Ulang</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const qScales = [
+  // Q1
+  {1:"Karyawan sama sekali tidak mengetahui atau tidak bisa menjelaskan visi perusahaan.",2:"Sebagian kecil karyawan mengenal visi, namun mayoritas tidak bisa menjelaskannya dengan jelas.",3:"Sebagian karyawan memahami visi, namun belum konsisten dikomunikasikan ke seluruh lini.",4:"Sebagian besar karyawan memahami dan mampu menjelaskan visi perusahaan secara tepat.",5:"Seluruh karyawan menghafal, memahami, dan mampu menjelaskan visi Rp1T 2039 dengan jelas dan penuh keyakinan."},
+  // Q2
+  {1:"Core Values tidak dikenal atau tidak diterapkan sama sekali dalam keseharian.",2:"Core Values diketahui secara nama, tapi jarang terlihat dalam perilaku nyata sehari-hari.",3:"Sebagian karyawan menerapkan Core Values, namun belum konsisten di seluruh tim.",4:"Mayoritas karyawan secara nyata menunjukkan perilaku yang selaras dengan Core Values.",5:"Seluruh karyawan benar-benar menghidupi Core Values — ini sudah menjadi budaya kerja Beeme."},
+  // Q3
+  {1:"Core Focus tidak dipahami atau tidak pernah menjadi dasar aktivitas karyawan.",2:"Beberapa orang mengetahui Core Focus, namun tidak tercermin dalam pekerjaan harian.",3:"Core Focus sudah mulai menjadi rujukan, namun penerapannya belum merata di semua lini.",4:"Sebagian besar karyawan menjalankan pekerjaan yang selaras dengan Core Focus.",5:"Core Focus menjadi landasan utama setiap keputusan dan aktivitas seluruh karyawan."},
+  // Q4
+  {1:"Target 10 tahun tidak pernah dikomunikasikan atau tidak diketahui oleh karyawan.",2:"Beberapa orang di level tertentu tahu, namun tidak tersebar ke seluruh departemen.",3:"Target diketahui di sebagian besar departemen, namun belum semua karyawan paham detailnya.",4:"Hampir seluruh karyawan mengetahui dan memahami target revenue 1T/Tahun.",5:"Seluruh karyawan di semua level memahami target jangka panjang dan merasa menjadi bagian darinya."},
+  // Q5
+  {1:"Tidak ada pemahaman yang jelas tentang siapa segmen utama yang dilayani.",2:"Target market diketahui hanya oleh tim marketing atau penjualan saja.",3:"Sebagian tim memahami segmen utama, namun belum seluruh fungsi menerapkannya.",4:"Hampir seluruh karyawan memahami dan fokus pada segmen utama Beeme.",5:"Seluruh karyawan memiliki pemahaman tajam tentang target market dan melayani mereka secara konsisten."},
+  // Q6
+  {1:"3 Uniques tidak dikenal atau tidak pernah dikomunikasikan oleh karyawan.",2:"Sebagian kecil karyawan mengetahui 3 Uniques, belum dijadikan komunikasi rutin.",3:"Tim sales/marketing sudah menggunakan 3 Uniques, namun karyawan lain belum menerapkannya.",4:"Sebagian besar karyawan mengenal dan menggunakan 3 Uniques dalam komunikasi sehari-hari.",5:"Seluruh karyawan secara konsisten mengenal dan mengomunikasikan 3 Uniques produk Beeme."},
+  // Q7
+  {1:"Tidak ada Proven Process yang terdokumentasi di fungsi manapun.",2:"Beberapa proses sudah ada namun tidak baku, tidak terdokumentasi dengan jelas.",3:"Sebagian fungsi memiliki Proven Process, namun belum dijalankan secara konsisten.",4:"Mayoritas karyawan memiliki dan menjalankan Proven Process yang terdokumentasi.",5:"Seluruh karyawan memiliki Proven Process yang jelas, terdokumentasi, dan dijalankan secara disiplin."},
+  // Q8
+  {1:"Banyak anggota tim yang tidak selaras dengan Core Values atau budaya Beeme.",2:"Beberapa orang selaras, namun ada yang secara nyata bertentangan dengan nilai perusahaan.",3:"Sebagian besar tim selaras dengan Core Values, ada beberapa yang masih perlu pembinaan.",4:"Hampir semua anggota tim menunjukkan perilaku yang konsisten dengan Core Values Beeme.",5:"Seluruh tim — termasuk saya — benar-benar mencerminkan nilai dan budaya Beeme tanpa pengecualian."},
+  // Q9
+  {1:"Tidak ada Accountability Chart; tanggung jawab dan jalur pelaporan sangat tidak jelas.",2:"Ada struktur organisasi, namun peran dan tanggung jawab masih rancu atau tumpang tindih.",3:"Accountability Chart sudah ada dan dipahami sebagian, namun belum selalu diikuti.",4:"Accountability Chart jelas dan sebagian besar karyawan tahu tanggung jawab serta jalur laporan mereka.",5:"Accountability Chart lengkap, selalu diperbarui, dan dipahami oleh seluruh karyawan."},
+  // Q10
+  {1:"Banyak karyawan tidak mengerti, tidak menginginkan, atau tidak mampu menjalankan perannya.",2:"Sebagian karyawan berada di posisi yang kurang tepat — ada gap di Get It, Want It, atau Capacity.",3:"Mayoritas karyawan cukup sesuai posisinya, namun ada beberapa yang perlu dipindahkan atau dilatih.",4:"Hampir seluruh karyawan berada di Right Seat dengan GWC yang terpenuhi.",5:"Seluruh karyawan berada di posisi paling tepat — Get It, Want It, dan Capacity terpenuhi sempurna."},
+  // Q11
+  {1:"Tim tidak saling percaya; konflik disembunyikan atau tidak diselesaikan dengan sehat.",2:"Ada kepercayaan di beberapa tim, namun komunikasi sering tidak transparan atau defensif.",3:"Tingkat kepercayaan cukup baik di sebagian besar tim, diskusi terbuka mulai berjalan.",4:"Hampir seluruh tim berkomunikasi terbuka; perbedaan pendapat diselesaikan secara konstruktif.",5:"Seluruh tim memiliki kepercayaan tinggi dan komunikasi sangat terbuka — ini adalah budaya Beeme."},
+  // Q12
+  {1:"Tidak ada Rocks kuartalan; prioritas karyawan tidak jelas atau berubah-ubah.",2:"Rocks ada namun tidak selaras dengan prioritas strategis atau tidak dipantau secara aktif.",3:"Sebagian karyawan memiliki Rocks yang jelas dan selaras, namun belum merata di semua tim.",4:"Hampir seluruh karyawan memiliki Rocks kuartalan yang selaras dengan strategi perusahaan.",5:"Seluruh karyawan memiliki Rocks yang jelas, selaras, dan secara aktif dijalankan setiap kuartal."},
+  // Q13
+  {1:"Tidak ada Meeting Pulse yang berjalan; koordinasi sangat sporadis atau tidak terstruktur.",2:"Meeting ada tapi tidak rutin, tidak menggunakan format yang baku, sering dilewati.",3:"Meeting Pulse berjalan di sebagian departemen namun belum konsisten di semua tim.",4:"Hampir seluruh departemen menjalankan Meeting Pulse secara konsisten setiap minggu.",5:"Seluruh departemen menjalankan Weekly L10 atau setara secara disiplin dan konsisten tanpa terkecuali."},
+  // Q14
+  {1:"Meeting tidak memiliki agenda, sering molor, dan jarang menghasilkan keputusan nyata.",2:"Agenda kadang ada namun tidak standar; meeting sering tidak tepat waktu atau tidak fokus.",3:"Sebagian meeting sudah menggunakan agenda standar dan berjalan cukup tertib.",4:"Hampir semua meeting berjalan dengan agenda standar, tepat waktu, dan menghasilkan output jelas.",5:"Semua meeting konsisten menggunakan agenda standar, on-time, dan fokus pada hasil nyata — selalu."},
+  // Q15
+  {1:"Masalah jarang diangkat; budaya 'jangan buat masalah' dominan di organisasi.",2:"Masalah kadang dilaporkan namun sering tidak diselesaikan hingga ke akar penyebabnya.",3:"Sebagian tim sudah mulai aktif mengidentifikasi dan mendiskusikan isu-isu penting.",4:"Hampir seluruh tim mampu mengidentifikasi dan menyelesaikan isu secara konstruktif.",5:"Seluruh karyawan proaktif mengangkat isu dan menyelesaikannya hingga ke akar permasalahan."},
+  // Q16
+  {1:"Core Process tidak terdokumentasi; setiap orang mengerjakan dengan cara masing-masing.",2:"Beberapa proses ada dokumentasinya namun tidak lengkap atau tidak diikuti secara konsisten.",3:"Core Process sudah didokumentasikan dan dijalankan oleh sebagian besar karyawan.",4:"Hampir seluruh Core Process terdokumentasi dan dijalankan secara konsisten oleh seluruh tim.",5:"Seluruh Core Process terdokumentasi lengkap dan dijalankan sebagai standar organisasi Beeme."},
+  // Q17
+  {1:"Tidak ada sistem untuk mengumpulkan atau merespons feedback pelanggan secara terstruktur.",2:"Feedback pelanggan dikumpulkan sesekali namun tidak diproses atau ditindaklanjuti secara sistematis.",3:"Sistem feedback ada dan sebagian tim menggunakannya, namun belum konsisten di semua fungsi.",4:"Hampir seluruh tim memahami dan aktif menjalankan customer feedback loop secara rutin.",5:"Seluruh karyawan memahami dan menjalankan feedback loop sebagai standar pelayanan pelanggan."},
+  // Q18
+  {1:"Tidak ada Scorecard; tidak ada metrik yang dilacak secara formal di level manapun.",2:"Scorecard ada namun jarang digunakan atau hanya diketahui oleh level tertentu saja.",3:"Scorecard digunakan di sebagian level; belum semua tim melacak metrik utama secara rutin.",4:"Scorecard digunakan di hampir semua level dan metrik utama dipantau secara konsisten.",5:"Scorecard berjalan penuh di semua level; seluruh tim bergerak berdasarkan data menuju target."},
+  // Q19
+  {1:"Tidak ada karyawan yang memiliki angka yang menjadi tanggung jawab pribadinya.",2:"Beberapa orang tahu angka mereka, namun tidak dipantau atau dilaporkan secara mingguan.",3:"Sebagian karyawan memiliki angka yang jelas dan mulai dipantau secara rutin.",4:"Hampir seluruh karyawan memiliki satu angka yang menjadi tanggung jawabnya setiap minggu.",5:"Seluruh karyawan memiliki satu angka yang dipantau ketat dan dilaporkan konsisten setiap minggu."},
+  // Q20
+  {1:"Tidak ada sistem data terintegrasi; data finansial, stok, dan laporan sangat tidak terstruktur.",2:"Ada sistem namun tidak terintegrasi penuh; data tidak akurat atau tidak digunakan secara disiplin.",3:"Sistem terintegrasi sebagian berjalan; beberapa tim menggunakannya namun belum semua.",4:"Sistem terintegrasi digunakan secara konsisten oleh hampir seluruh tim untuk data kritis.",5:"Sistem ERP berjalan penuh; seluruh tim menggunakannya secara disiplin untuk akurasi data real-time."},
+];
+
+const questions = [
+  {section:"VISI",    text:"Seluruh karyawan Beeme memahami dan mampu menjelaskan dengan jelas visi perusahaan untuk mencapai Rp1 Triliun revenue pada 10 Januari 2039, serta arah pertumbuhan menuju posisi Top 1 Balm di Indonesia."},
+  {section:"VISI",    text:"Core Values Beeme (Berkah, Caring, Amanah, Resilient, Empowering) benar-benar dirasakan dan dipraktikkan oleh seluruh karyawan dalam bekerja dan berinteraksi setiap hari."},
+  {section:"VISI",    text:"Core Focus Beeme (To change the world through mom &amp; baby wellbeing) menjadi dasar bagi setiap karyawan dalam menjalankan aktivitas harian dan melayani pelanggan."},
+  {section:"VISI",    text:"Target jangka panjang Beeme (10-Year Target) untuk mencapai target revenue 1T/Tahun jelas dan diketahui oleh seluruh karyawan di semua departemen."},
+  {section:"VISI",    text:"Target market Beeme jelas dan seluruh karyawan memahami siapa segmen utama yang harus dilayani oleh perusahaan."},
+  {section:"VISI",    text:"Seluruh karyawan secara konsisten mengenal dan mengomunikasikan 3 Uniques utama produk: Bee Derived Ingredients, First Aid for Skin, From Mom to Mom."},
+  {section:"VISI",    text:"Setiap karyawan memiliki dan menjalankan Proven Process yang jelas dan terdokumentasi sesuai dengan fungsinya masing-masing dalam organisasi."},
+  {section:"ORANG",   text:"Saya dan rekan-rekan di tim saya adalah orang yang sesuai dengan Core Values perusahaan dan menunjukkan perilaku yang konsisten dengan budaya Beeme."},
+  {section:"ORANG",   text:"Beeme memiliki Accountability Chart yang jelas, sehingga setiap karyawan tahu pasti siapa yang bertanggung jawab atas setiap fungsi dan kepada siapa mereka melapor."},
+  {section:"ORANG",   text:"Setiap karyawan berada di posisi yang tepat (Right Seat) karena mereka Mengerti perannya (Get It), Menginginkan perannya (Want It), dan Memiliki kapasitas untuk menjalankannya (Capacity)."},
+  {section:"ORANG",   text:"Seluruh tim di Beeme memiliki tingkat kepercayaan yang tinggi dan komunikasi terbuka, sehingga konflik atau perbedaan pendapat dapat dibahas secara sehat."},
+  {section:"EKSEKUSI",text:"Setiap karyawan memiliki Rocks kuartalan (prioritas utama) yang jelas yang selaras dengan prioritas strategis perusahaan."},
+  {section:"EKSEKUSI",text:"Seluruh departemen menjalankan Meeting Pulse secara konsisten (seperti Weekly L10 Meeting) untuk memastikan koordinasi berjalan lancar."},
+  {section:"EKSEKUSI",text:"Semua meeting di Beeme menggunakan agenda standar, dimulai tepat waktu, berakhir tepat waktu, dan fokus pada hasil nyata."},
+  {section:"MASALAH", text:"Seluruh karyawan mampu mengidentifikasi, mendiskusikan, dan melaporkan isu utama sehingga masalah dapat diselesaikan hingga ke akarnya."},
+  {section:"PROSES",  text:"Core Process utama Beeme telah terdokumentasi dan dijalankan secara konsisten oleh semua karyawan untuk menghasilkan standar kerja yang diinginkan."},
+  {section:"PROSES",  text:"Seluruh karyawan memahami dan menjalankan sistem customer feedback loop untuk menjaga kualitas produk dan kepuasan ibu &amp; bayi."},
+  {section:"DATA",    text:"Beeme memiliki Scorecard yang digunakan di setiap level untuk melacak metrik utama dan memastikan semua orang bergerak menuju target pertumbuhan."},
+  {section:"DATA",    text:"Setiap orang di dalam perusahaan memiliki setidaknya satu angka yang menjadi tanggung jawabnya untuk dijaga setiap minggu."},
+  {section:"DATA",    text:"Beeme memiliki sistem data terintegrasi (seperti ERP) yang digunakan secara disiplin oleh seluruh tim untuk memastikan akurasi data finansial, ketersediaan stok, dan laporan pertumbuhan bisnis secara real-time."},
+];
+
+const sectionColors = {VISI:"#0F2D4A",ORANG:"#1F6BA8",EKSEKUSI:"#1E8C8C",MASALAH:"#E8600A",PROSES:"#2E9E5B",DATA:"#7C52D9"};
+let scores = new Array(20).fill(0);
+let currentQ = 0;
+
+function checkStartReady(){
+  const n=document.getElementById('inp-name').value.trim();
+  const p=document.getElementById('inp-pos').value.trim();
+  document.getElementById('btn-start').disabled=!(n&&p);
+}
+document.getElementById('inp-name').addEventListener('input',checkStartReady);
+document.getElementById('inp-pos').addEventListener('input',checkStartReady);
+
+function startAssessment(){
+  document.getElementById('intro-view').style.display='none';
+  document.getElementById('questions-view').style.display='block';
+  document.getElementById('progress-wrap').style.display='block';
+  renderQuestionCards();
+  showQuestion(0);
+}
+
+function renderQuestionCards(){
+  const container=document.getElementById('question-cards');
+  container.innerHTML='';
+  questions.forEach((q,i)=>{
+    const card=document.createElement('div');
+    card.className='question-card'; card.id=`q-card-${i}`;
+    card.innerHTML=`
+      <div class="q-header">
+        <span class="q-section-tag">${q.section}</span>
+        <span class="q-number">${i+1} / 20</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">${q.text}</div>
+        <div class="rating-row">
+          <div class="rating-labels"><span>LEMAH</span><span>KUAT</span></div>
+          <div class="rating-buttons">
+            ${[1,2,3,4,5].map(v=>`<button class="rating-btn" data-q="${i}" data-v="${v}" onclick="setScore(${i},${v})">${v}</button>`).join('')}
+          </div>
+          <div class="scale-desc-box" id="sdb-${i}">Pilih skor untuk melihat deskripsi kondisi yang sesuai.</div>
+        </div>
+      </div>
+      <div class="q-footer">
+        <button class="btn-nav btn-back" onclick="prevQuestion()" ${i===0?'style="visibility:hidden"':''}>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 3L5 7l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Kembali
+        </button>
+        ${i<19
+          ?`<button class="btn-nav btn-next" id="btn-next-${i}" onclick="nextQuestion()" disabled>
+              Lanjut
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+             </button>`
+          :`<button class="btn-nav btn-finish" id="btn-next-${i}" onclick="showResults()" disabled>
+              Lihat Hasil
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 4l3 3-3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+             </button>`
+        }
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function showQuestion(idx){
+  document.querySelectorAll('.question-card').forEach(c=>c.classList.remove('active'));
+  document.getElementById(`q-card-${idx}`).classList.add('active');
+  currentQ=idx; updateProgress();
+  if(scores[idx]>0) highlightScore(idx,scores[idx]);
+}
+
+function setScore(qIdx,val){
+  scores[qIdx]=val; highlightScore(qIdx,val);
+  const btn=document.getElementById(`btn-next-${qIdx}`);
+  if(btn) btn.disabled=false;
+}
+
+function highlightScore(qIdx,val){
+  document.querySelectorAll(`.rating-btn[data-q="${qIdx}"]`).forEach(b=>{
+    b.classList.toggle('selected',parseInt(b.dataset.v)===val);
+  });
+  const box=document.getElementById(`sdb-${qIdx}`);
+  if(box){
+    box.innerHTML=`<strong>Skor ${val}:</strong> ${qScales[qIdx][val]}`;
+    box.classList.add('highlighted');
+  }
+}
+
+function nextQuestion(){ if(currentQ<19) showQuestion(currentQ+1); }
+function prevQuestion(){ if(currentQ>0) showQuestion(currentQ-1); }
+
+function updateProgress(){
+  const answered=scores.filter(s=>s>0).length;
+  document.getElementById('progress-fill').style.width=(answered/20*100)+'%';
+  document.getElementById('progress-frac').textContent=`${answered} / 20 dijawab`;
+}
+
+function showResults(){
+  document.getElementById('questions-view').style.display='none';
+  document.getElementById('progress-wrap').style.display='none';
+  document.getElementById('results-view').style.display='block';
+
+  const name=document.getElementById('inp-name').value.trim();
+  const pos=document.getElementById('inp-pos').value.trim();
+  document.getElementById('res-name').textContent=name||'Hasil Assessment';
+  document.getElementById('res-pos').textContent=pos||'';
+
+  const total=scores.reduce((a,b)=>a+b,0);
+  document.getElementById('res-score').textContent=total;
+  document.getElementById('donut-score').textContent=total;
+
+  let badge='';
+  if(total>=80) badge='<div class="status-badge badge-great">✦ Target Tercapai — Excellent</div>';
+  else if(total>=60) badge='<div class="status-badge badge-good">⬡ Mendekati Target — Good Progress</div>';
+  else badge='<div class="status-badge badge-low">▲ Perlu Perbaikan Segera</div>';
+  document.getElementById('res-badge').innerHTML=badge;
+
+  const sections={
+    VISI:    {qs:[0,1,2,3,4,5,6],max:35,bar:'v', el:'pct-v'},
+    ORANG:   {qs:[7,8,9,10],     max:20,bar:'p', el:'pct-p'},
+    EKSEKUSI:{qs:[11,12,13],     max:15,bar:'t', el:'pct-t'},
+    MASALAH: {qs:[14],           max:5, bar:'i', el:'pct-i'},
+    PROSES:  {qs:[15,16],        max:10,bar:'pr',el:'pct-pr'},
+    DATA:    {qs:[17,18,19],     max:15,bar:'d', el:'pct-d'},
+  };
+
+  const sectionTotals={};
+  setTimeout(()=>{
+    Object.entries(sections).forEach(([n,cfg])=>{
+      const sum=cfg.qs.reduce((a,qi)=>a+scores[qi],0);
+      const pct=Math.round(sum/cfg.max*100);
+      sectionTotals[n]={sum,pct};
+      document.getElementById(`bar-${cfg.bar}`).style.width=pct+'%';
+      document.getElementById(cfg.el).textContent=pct+'%';
+    });
+    renderDonut(sectionTotals,sections);
+    renderDetailTable(sections);
+  },120);
+}
+
+function renderDonut(sectionTotals,sections){
+  const cx=86,cy=86,r=68,ir=52;
+  const colors=Object.values(sectionColors);
+  const vals=Object.keys(sections).map(n=>sectionTotals[n].sum);
+  const total=vals.reduce((a,b)=>a+b,0);
+  const seg=document.getElementById('donut-segments');
+  seg.innerHTML='';
+  let angle=-Math.PI/2;
+  vals.forEach((val,i)=>{
+    if(!val) return;
+    const slice=(val/total)*Math.PI*2, ea=angle+slice;
+    const x1=cx+r*Math.cos(angle),y1=cy+r*Math.sin(angle);
+    const x2=cx+r*Math.cos(ea),y2=cy+r*Math.sin(ea);
+    const ix1=cx+ir*Math.cos(angle),iy1=cy+ir*Math.sin(angle);
+    const ix2=cx+ir*Math.cos(ea),iy2=cy+ir*Math.sin(ea);
+    const lg=slice>Math.PI?1:0;
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',`M${x1} ${y1} A${r} ${r} 0 ${lg} 1 ${x2} ${y2} L${ix2} ${iy2} A${ir} ${ir} 0 ${lg} 0 ${ix1} ${iy1}Z`);
+    path.setAttribute('fill',colors[i]);
+    path.setAttribute('filter','url(#ds)');
+    seg.appendChild(path);
+    angle=ea;
+  });
+}
+
+function renderDetailTable(sections){
+  const tbody=document.getElementById('detail-tbody');
+  tbody.innerHTML='';
+  Object.entries(sections).forEach(([sName,cfg])=>{
+    const hr=document.createElement('tr');
+    hr.className='section-row';
+    hr.innerHTML=`<td colspan="3">— ${sName} —</td>`;
+    tbody.appendChild(hr);
+    cfg.qs.forEach(qi=>{
+      const score=scores[qi];
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td style="color:var(--g300);font-weight:700;width:38px;font-size:.8rem">${qi+1}</td><td>${questions[qi].text}</td><td><span class="score-chip chip-${score}">${score}</span></td>`;
+      tbody.appendChild(tr);
+    });
+  });
+}
+
+function resetAssessment(){
+  scores=new Array(20).fill(0); currentQ=0;
+  document.getElementById('results-view').style.display='none';
+  document.getElementById('intro-view').style.display='block';
+  document.getElementById('inp-name').value='';
+  document.getElementById('inp-pos').value='';
+  document.getElementById('btn-start').disabled=true;
+}
+</script>
+</body>
+</html>
